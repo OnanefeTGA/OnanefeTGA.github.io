@@ -196,6 +196,15 @@
   .section-head h2 em { font-style: italic; }
   .section-head p { max-width: 26rem; color: var(--muted); margin: 0; }
 
+  /* ---------- About ---------- */
+  #about { border-bottom: 1px solid var(--border); }
+  .about-grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: 5fr 7fr; gap: 72px; } }
+  .about-photo { width: 100%; max-width: 420px; height: auto; justify-self: center; border: 1px solid var(--border); }
+  .about-text h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.05; margin: 16px 0 24px; }
+  .about-text p { color: var(--muted); max-width: 34rem; }
+  .project p.result { color: var(--text); border-left: 1px solid var(--accent); padding-left: 14px; }
+
   /* ---------- Skills ---------- */
   .skills-grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); }
   @media (min-width: 900px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -356,6 +365,7 @@
       <span class="brand-label">DATA ANALYST</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
@@ -422,12 +432,26 @@
   </div>
 </section>
 
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <img class="about-photo" src="images/onanefe-addison.jpg" alt="Portrait of Onanefe Addison" width="900" height="1103" loading="lazy">
+    <div class="about-text">
+      <span class="mono-label">01 — About</span>
+      <h2>From marine engineering <em>to data</em></h2>
+      <p>I studied marine engineering before moving into data analytics. Engineering is about finding why a system is failing before trying to fix it, and I bring the same habit to business data.</p>
+      <p>I work mainly in SQL, my favourite tool, along with Excel and Power BI. My projects cover customer churn, revenue decline, credit risk and food insecurity.</p>
+      <p>I am looking for a junior data analyst role where I can turn questions into decisions people can act on.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ SKILLS ============ -->
 <section class="section" id="skills">
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="mono-label">01 — Toolkit</span>
+        <span class="mono-label">02 — Toolkit</span>
         <h2>Skills &amp; <em>proficiency</em></h2>
       </div>
       <p>An honest account of where I am. I am able to clean and query in SQL and Excel, model and present in Power BI, and stay curious about the "why" behind every number.</p>
@@ -478,7 +502,7 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="mono-label">02 — Selected work</span>
+        <span class="mono-label">03 — Selected work</span>
         <h2>Case <em>studies</em></h2>
       </div>
       <p>Each project starts with a business question, tests the likely explanations one by one, and ends with a recommendation someone could act on.</p>
@@ -499,6 +523,7 @@
         </div>
         <h3><a href="#" data-open="case-sub">Why a subscription platform's revenue slipped</a></h3>
         <p>Revenue fell 5.75% in Q4 2025. I traced it past customer count to falling spend per customer, then to a churn problem driven by stacked technical and economic friction.</p>
+        <p class="result"><strong>Result:</strong> Churn climbed as problems stacked up. Fix the app bugs and errors seen before users left, starting with heavy users.</p>
         <div class="feature-stats">
           <div><b>−5.75%</b><span>Q4 revenue</span></div>
           <div><b>83.7%</b><span>Churn rate</span></div>
@@ -525,6 +550,7 @@
           </div>
           <h3><a href="#" data-open="case-ecom">Where an online retailer's customers went</a></h3>
           <p>Four in ten Q1 customers never came back. I tested six explanations and found delivery, returns, cancellations and stock, not price or payments, behind the loss.</p>
+          <p class="result"><strong>Result:</strong> Delivery problems, returns and cancellations were linked to lost customers. Tighten delivery and follow up every return and cancellation.</p>
           <div class="tags"><span class="tag">MySQL</span><span class="tag">Hypothesis testing</span><span class="tag">Cohort churn</span><span class="tag">Power BI</span></div>
         </div>
       </article>
@@ -544,6 +570,7 @@
           </div>
           <h3><a href="#" data-open="case-clim">Climate shocks &amp; food insecurity</a></h3>
           <p>For NGOs and agricultural insurers: where, and under which climate conditions, food crises concentrate across four regions and fifteen years.</p>
+          <p class="result"><strong>Result:</strong> El Niño signals crisis in three regions, dry La Niña in East Africa. Set insurance triggers region by region.</p>
           <div class="tags"><span class="tag">MySQL</span><span class="tag">CTEs &amp; joins</span><span class="tag">EDA</span><span class="tag">Risk modelling</span></div>
         </div>
       </article>
@@ -564,6 +591,7 @@
         </div>
         <h3><a href="#" data-open="case-credit">Which borrowers are likely to default</a></h3>
         <p>About 22% of loans in a 32,475-loan portfolio ended in default. I found the factors that separate them and turned six into a points-based risk scorecard.</p>
+        <p class="result"><strong>Result:</strong> The high-risk tier defaulted at 46.19%, against 4.56% for low risk. Decline or reprice high-risk loans.</p>
         <div class="tags"><span class="tag">Excel</span><span class="tag">MySQL</span><span class="tag">Segmentation</span><span class="tag">Risk scorecard</span><span class="tag">Power BI</span></div>
         <div class="read-more"><a class="link-arrow" href="#" data-open="case-credit">Read case study <svg class="icon"><use href="#i-arrow-ur"/></svg></a></div>
       </div>
@@ -580,7 +608,7 @@
   <div class="container">
     <div class="contact-grid">
       <div>
-        <span class="mono-label">03 — Contact</span>
+        <span class="mono-label">04 — Contact</span>
         <h2>Let's discover insights <em>hidden</em> in your data</h2>
         <p class="lede">I'm open to entry-level and junior data analyst roles, remote or in Nigeria, and to freelance analysis work.</p>
         <div class="cta-row">
