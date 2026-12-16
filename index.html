@@ -204,6 +204,11 @@
   .numbers b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; }
 
   /* ---------- About ---------- */
+  .tools { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 16px; }
+  .tools li { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 64px; font-size: 12px; color: var(--muted); }
+  .tool-icon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid var(--border); }
+  .tool-icon img { width: 32px; height: 32px; object-fit: contain; }
+  .tool-icon .icon { width: 30px; height: 30px; color: #9E7B4F; }
   #about { border-bottom: 1px solid var(--border); }
   .about-grid { display: grid; gap: 48px; align-items: center; }
   @media (min-width: 900px) { .about-grid { grid-template-columns: 5fr 7fr; gap: 72px; } }
@@ -458,7 +463,15 @@
       <p>I studied marine engineering before moving into data analytics. Engineering is about finding why a system is failing before trying to fix it, and I bring the same habit to business data.</p>
       <p>I work mainly in SQL, along with Excel and Power BI. My projects cover customer churn, revenue decline, credit risk and food insecurity.</p>
       <p>I am looking for a junior data analyst role where I can turn questions into decisions people can act on.</p>
-      <div class="tags" aria-label="Tools"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">GitHub</span></div>
+      <ul class="tools" aria-label="Tools">
+        <li><span class="tool-icon"><img src="https://api.iconify.design/logos/mysql-icon.svg" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'"></span><span>SQL</span></li>
+        <li><span class="tool-icon"><img src="https://api.iconify.design/vscode-icons/file-type-excel.svg" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'"></span><span>Excel</span></li>
+        <li><span class="tool-icon"><img src="https://api.iconify.design/logos/microsoft-power-bi.svg" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'"></span><span>Power BI</span></li>
+        <li><span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span>DAX</span></li>
+        <li><span class="tool-icon"><img src="https://api.iconify.design/logos/python.svg" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'"></span><span>Python</span></li>
+        <li><span class="tool-icon"><img src="https://api.iconify.design/logos/jupyter.svg" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'"></span><span>Jupyter</span></li>
+        <li><span class="tool-icon"><img src="https://api.iconify.design/logos/github-icon.svg" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'"></span><span>GitHub</span></li>
+      </ul>
     </div>
   </div>
 </section>
