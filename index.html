@@ -206,7 +206,10 @@
   .section-head h2 em { font-style: italic; }
   .section-head p { max-width: 26rem; color: var(--muted); margin: 0; }
 
-  .project-media img.art { object-fit: contain; }
+  .project-media img.art { object-fit: contain; opacity: 1; }
+  .project-media svg.art { opacity: 1; }
+  #chart-clim .ch-bar { fill: #1F8FA8; }
+  #chart-clim .ch-bar.hl { fill: #E8590C; }
 
   /* ---------- Numbers ---------- */
   .numbers { border-bottom: 1px solid var(--border); }
@@ -560,7 +563,7 @@
     <!-- Feature: Subscription -->
     <article class="project project-feature">
       <a class="project-media" href="#" data-open="case-sub" aria-label="Open the subscription revenue case study">
-        <img class="art" src="images/subscription-revenue.jpg" alt="Subscription revenue dashboard" loading="lazy">
+        <img class="art" src="images/subscription-revenue-cover.jpg" alt="Subscription revenue dashboard" loading="lazy">
       </a>
       <div class="project-body">
         <div class="project-meta">
@@ -587,7 +590,7 @@
       <!-- E-commerce -->
       <article class="project">
         <a class="project-media" href="#" data-open="case-ecom" aria-label="Open the e-commerce churn case study" style="display:block">
-          <img class="art" src="images/ecommerce-retention.jpg" alt="Customer retention and churn dashboard" loading="lazy">
+          <img class="art" src="images/ecommerce-retention-cover.jpg" alt="Customer retention and churn dashboard" loading="lazy">
         </a>
         <div class="project-body">
           <div class="project-meta">
@@ -628,7 +631,7 @@
     <!-- Credit risk -->
     <article class="project project-feature" style="margin:96px 0 0">
       <a class="project-media" href="#" data-open="case-credit" aria-label="Open the credit risk case study" style="display:block">
-        <img class="art" src="images/credit-risk-dashboard.jpg" alt="Credit risk dashboard" loading="lazy">
+        <img class="art" src="images/credit-risk-dashboard-cover.jpg" alt="Credit risk dashboard" loading="lazy">
       </a>
       <div class="project-body">
         <div class="project-meta">
