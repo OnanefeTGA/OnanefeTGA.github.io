@@ -213,6 +213,8 @@
   .numbers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 32px; padding-bottom: 32px; text-align: center; }
   .numbers b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; }
 
+  .snippet { margin: 0 0 16px; padding: 16px; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; line-height: 1.7; }
+
   /* ---------- About ---------- */
   .tools { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 24px 16px; }
   .tools + .mono-label { display: block; margin-top: 40px; font-size: 13px; }
@@ -741,6 +743,20 @@
       <li><strong>Product:</strong> add in-app tutorials and a clear breakdown of each plan tier to fix how the Standard tier's value is perceived.</li>
     </ul>
     <p class="note">Findings are associations from a simulated dataset; acquisition cost data was not available.</p>
+    <h4>Key SQL: Finding what drove the revenue drop</h4>
+    <pre class="snippet"><code>SELECT
+    years,
+    quarters,
+    customers,
+    ROUND((customers- LAG(customers)OVER())/LAG(customers)OVER() * 100.0,2) customer_change,
+    amount_spent,
+    ROUND((amount_spent- LAG(amount_spent)OVER())/LAG(amount_spent)OVER() * 100.0,2) amount_change,
+    ROUND(customers * amount_spent,2) revenue,
+    ROUND(((customers * amount_spent)- LAG(customers * amount_spent)OVER())/LAG(customers * amount_spent)OVER() * 100.0,2) revenue_change    
+FROM revenue
+WHERE years IS NOT NULL;</code></pre>
+    <p>It showed that average spend per customer, not customer count, pulled revenue down.</p>
+
     <div class="case-cta">
       <span class="mono-label">Facing a similar question?</span>
       <h5>Let's find what your data is <em>hiding</em>.</h5>
@@ -814,6 +830,16 @@
       <li><strong>Leave pricing and payments alone:</strong> neither explains the churn, so changing them would spend effort in the wrong place.</li>
     </ul>
     <p class="note">Limitations: findings are associations, not proven causes. Availability is measured from monthly closing stock, and a single prior year cannot fully rule out seasonality.</p>
+    <h4>Key SQL: Building the churn group</h4>
+    <pre class="snippet"><code>CREATE TEMPORARY TABLE tmp_churn_base AS
+SELECT
+    q1.customer_id,
+    CASE WHEN q2.customer_id IS NULL THEN 1 ELSE 0 END AS churned
+FROM tmp_q1_customers q1
+LEFT JOIN tmp_q2_customers q2
+    ON q2.customer_id = q1.customer_id;</code></pre>
+    <p>This fixed the base of 771 Q1 customers, 302 of whom did not return in Q2.</p>
+
     <div class="case-cta">
       <span class="mono-label">Facing a similar question?</span>
       <h5>Let's find what your data is <em>hiding</em>.</h5>
@@ -866,6 +892,15 @@
       <li><strong>For insurers:</strong> design triggers region by region, using rainfall deviation and historical yield loss. Don't wait for an official El Niño or La Niña declaration; local rainfall thresholds belong in every trigger.</li>
     </ul>
     <p class="note">Limitations: these are exploratory associations, not proof that any climate condition caused the crises. Funding is cumulative, with no record of whether aid arrived before or after a crisis.</p>
+    <h4>Key SQL: Early-warning risk tiers</h4>
+    <pre class="snippet"><code>    -- Dynamic risk categorization for NGO operations
+    CASE WHEN ipc_phase_level &gt;= 4 THEN 'CRITICAL: severe humanitarian emergency'
+    WHEN quarterly_NINO_ANOM &gt;= 1.0 AND ipc_phase_level &gt;= 3 THEN 'CRITICAL: Climate driven shock &amp; Pre-positioning'
+    WHEN quarterly_NINO_ANOM &gt;= 0.5 OR ipc_phase_level &gt;= 2 THEN 'WARNING: Heightened monitoring required'
+    ELSE 'STABLE: Normal operations'
+    END earning_warning_action_plan</code></pre>
+    <p>Each region and quarter gets an action level that NGO teams can respond to.</p>
+
     <div class="case-cta">
       <span class="mono-label">Facing a similar question?</span>
       <h5>Let's find what your data is <em>hiding</em>.</h5>
@@ -907,6 +942,21 @@
     </ul>
 
     <h4>Risk scorecard</h4>
+    <p>Each of six factors earns 1 to 3 points, for a total of 6 to 18. A score of 9 or less is Low risk, 10 to 13 is Medium and 14 or more is High.</p>
+    <div class="table-scroll">
+      <table class="kpi-table">
+        <thead><tr><th>Factor</th><th>High risk</th><th>Medium risk</th><th>Low risk</th></tr></thead>
+        <tbody>
+          <tr><td>Loan intent</td><td>Debt consolidation, medical</td><td>Personal, home improvement</td><td>Education, venture</td></tr>
+          <tr><td>Home ownership</td><td>Rent &amp; others</td><td>Mortgage</td><td>Own</td></tr>
+          <tr><td>Employment length</td><td>Not employed</td><td>1 to 10 years</td><td>Over 10 years</td></tr>
+          <tr><td>Interest rate</td><td>Above 18%</td><td>12% to 18%</td><td>Up to 11%</td></tr>
+          <tr><td>Loan % of income</td><td>Above 28%</td><td>28% to 60%</td><td>Below 28%</td></tr>
+          <tr><td>Previous default</td><td>Yes</td><td>Mostly no</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:24px">How the tiers performed:</p>
     <div class="table-scroll">
       <table class="kpi-table">
         <thead><tr><th>Tier</th><th>Borrowers</th><th>Default rate</th><th>Action</th></tr></thead>
@@ -917,6 +967,27 @@
         </tbody>
       </table>
     </div>
+
+    <h4>Key SQL: Testing loan size against income</h4>
+    <pre class="snippet"><code>WITH LPI AS(
+SELECT 
+    CASE WHEN loan_percent_income BETWEEN 0 AND 0.27 THEN 'Comfortable'
+    WHEN loan_percent_income BETWEEN 0.28 AND 0.60 THEN 'Stressed'
+    ELSE 'Danger' 
+    END LPI_status,
+    COUNT(CASE WHEN Loan_status = 1 THEN 1 ELSE NULL END) default_count,
+    COUNT(*) total_customers
+FROM credit_risk
+GROUP BY CASE WHEN loan_percent_income BETWEEN 0 AND 0.27 THEN 'Comfortable'
+    WHEN loan_percent_income BETWEEN 0.28 AND 0.60 THEN 'Stressed'
+    ELSE 'Danger' 
+    END
+)
+SELECT *,
+    ROUND(default_count/total_customers * 100.0,2) default_rate
+FROM LPI
+ORDER BY default_rate DESC;</code></pre>
+    <p>Loans above 60% of income defaulted over 78% of the time.</p>
 
     <div class="case-cta">
       <span class="mono-label">Facing a similar question?</span>
