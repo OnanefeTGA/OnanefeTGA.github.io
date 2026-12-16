@@ -218,17 +218,6 @@
 
   .snippet { margin: 0 0 16px; padding: 16px; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; line-height: 1.7; }
 
-  /* ---------- Moving covers ---------- */
-  .project-media img.art { animation: pan 10s ease-in-out infinite alternate; }
-  @keyframes pan {
-    0%   { transform: scale(1) translate(0, 0); }
-    35%  { transform: scale(1.35) translate(10%, 8%); }
-    70%  { transform: scale(1.35) translate(-10%, -6%); }
-    100% { transform: scale(1.1) translate(0, 0); }
-  }
-  #chart-clim .ch-bar { transform-box: fill-box; transform-origin: left center; animation: growbar 4s var(--ease) infinite; }
-  @keyframes growbar { 0% { transform: scaleX(0); } 45%, 100% { transform: scaleX(1); } }
-
   /* ---------- About ---------- */
   .tools { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 24px 16px; }
   .tools + .mono-label { display: block; margin-top: 40px; font-size: 13px; }
