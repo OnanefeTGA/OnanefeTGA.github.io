@@ -623,6 +623,7 @@
     <span class="mono-label">MySQL · Power BI · Simulated dataset, 7 tables</span>
     <h2 id="case-sub-title">Why a subscription platform's revenue slipped</h2>
     <p class="case-q">"A subscription platform is experiencing an underlying revenue decline. Find out the cause and whether it is retaining customers aptly. Identify the problems and quantify them."</p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://github.com/OnanefeTGA/subscription-revenue-churn-analysis" target="_blank" rel="noopener"><span>View documentation</span><svg class="icon"><use href="#i-arrow-ur"/></svg></a></div>
 
     <h4>Power BI dashboard</h4>
     <div class="shots">
@@ -664,8 +665,6 @@
       <li><strong>Product:</strong> add in-app tutorials and a clear breakdown of each plan tier to fix how the Standard tier's value is perceived.</li>
     </ul>
     <p class="note">Findings are associations from a simulated dataset; acquisition cost data was not available.</p>
-    <p><a class="link-arrow" href="https://github.com/OnanefeTGA/subscription-revenue-churn-analysis" target="_blank" rel="noopener">Code and documents on GitHub <svg class="icon"><use href="#i-arrow-ur"/></svg></a></p>
-
     <div class="case-cta">
       <span class="mono-label">Facing a similar question?</span>
       <h5>Let's find what your data is <em>hiding</em>.</h5>
@@ -683,6 +682,7 @@
     <span class="mono-label">MySQL · Power BI · Simulated dataset, 7 tables</span>
     <h2 id="case-ecom-title">Where an online retailer's customers went</h2>
     <p class="case-q">"Determine why the company's e-commerce performance has deteriorated, and identify the highest-impact opportunities to improve revenue, customer retention and operational efficiency."</p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://github.com/OnanefeTGA/tm-ecommerce-performance-analysis" target="_blank" rel="noopener"><span>View documentation</span><svg class="icon"><use href="#i-arrow-ur"/></svg></a></div>
 
     <h4>Power BI dashboard</h4>
     <div class="shots">
@@ -738,8 +738,6 @@
       <li><strong>Leave pricing and payments alone:</strong> neither explains the churn, so changing them would spend effort in the wrong place.</li>
     </ul>
     <p class="note">Limitations: findings are associations, not proven causes. Availability is measured from monthly closing stock, and a single prior year cannot fully rule out seasonality.</p>
-    <p><a class="link-arrow" href="https://github.com/OnanefeTGA/tm-ecommerce-performance-analysis" target="_blank" rel="noopener">Code and documents on GitHub <svg class="icon"><use href="#i-arrow-ur"/></svg></a></p>
-
     <div class="case-cta">
       <span class="mono-label">Facing a similar question?</span>
       <h5>Let's find what your data is <em>hiding</em>.</h5>
@@ -757,6 +755,7 @@
     <span class="mono-label">MySQL · Exploratory analysis · Simulated dataset, 3 sources</span>
     <h2 id="case-clim-title">Climate shocks &amp; food insecurity</h2>
     <p class="case-q">"With this data, what information do we have to enable the next steps in humanitarian funding and insurance payout triggers?"</p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://github.com/OnanefeTGA/climate-food-insecurity-eda" target="_blank" rel="noopener"><span>View documentation</span><svg class="icon"><use href="#i-arrow-ur"/></svg></a></div>
 
     <h4>Approach</h4>
     <ol>
@@ -791,8 +790,6 @@
       <li><strong>For insurers:</strong> design triggers region by region, using rainfall deviation and historical yield loss. Don't wait for an official El Niño or La Niña declaration; local rainfall thresholds belong in every trigger.</li>
     </ul>
     <p class="note">Limitations: these are exploratory associations, not proof that any climate condition caused the crises. Funding is cumulative, with no record of whether aid arrived before or after a crisis.</p>
-    <p><a class="link-arrow" href="https://github.com/OnanefeTGA/climate-food-insecurity-eda" target="_blank" rel="noopener">Code and documents on GitHub <svg class="icon"><use href="#i-arrow-ur"/></svg></a></p>
-
     <div class="case-cta">
       <span class="mono-label">Facing a similar question?</span>
       <h5>Let's find what your data is <em>hiding</em>.</h5>
@@ -810,6 +807,7 @@
     <span class="mono-label">Excel · MySQL · Power BI · 32,475 loans</span>
     <h2 id="case-credit-title">Which borrowers are likely to default</h2>
     <p class="case-q">Which borrower and loan factors drive default?</p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://github.com/OnanefeTGA/credit-risk-analysis-sql" target="_blank" rel="noopener"><span>View documentation</span><svg class="icon"><use href="#i-arrow-ur"/></svg></a></div>
 
     <h4>Power BI dashboard</h4>
     <div class="shots">
@@ -843,8 +841,6 @@
         </tbody>
       </table>
     </div>
-
-    <p><a class="link-arrow" href="https://github.com/OnanefeTGA/credit-risk-analysis-sql" target="_blank" rel="noopener">Code and documents on GitHub <svg class="icon"><use href="#i-arrow-ur"/></svg></a></p>
 
     <div class="case-cta">
       <span class="mono-label">Facing a similar question?</span>
@@ -882,7 +878,7 @@
     el.addEventListener('click', function (e) {
       e.preventDefault();
       var d = document.getElementById(el.getAttribute('data-open'));
-      if (d && d.showModal) { d.showModal(); d.querySelector('.case-body').scrollTop = 0; }
+      if (d && d.showModal) { d.showModal(); d.scrollTop = 0; }
     });
   });
   document.querySelectorAll('dialog.case').forEach(function (d) {
