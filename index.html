@@ -196,6 +196,13 @@
   .section-head h2 em { font-style: italic; }
   .section-head p { max-width: 26rem; color: var(--muted); margin: 0; }
 
+  .project-media img.art { object-fit: contain; }
+
+  /* ---------- Numbers ---------- */
+  .numbers { border-bottom: 1px solid var(--border); }
+  .numbers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 32px; padding-bottom: 32px; text-align: center; }
+  .numbers b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; }
+
   /* ---------- About ---------- */
   #about { border-bottom: 1px solid var(--border); }
   .about-grid { display: grid; gap: 48px; align-items: center; }
@@ -432,6 +439,15 @@
   </div>
 </section>
 
+<!-- ============ NUMBERS ============ -->
+<div class="numbers">
+  <div class="container numbers-grid">
+    <div><b>4</b><span class="mono-label">Projects</span></div>
+    <div><b>32,475</b><span class="mono-label">Loans analysed</span></div>
+    <div><b>60</b><span class="mono-label">Quarters of climate data</span></div>
+  </div>
+</div>
+
 <!-- ============ ABOUT ============ -->
 <section class="section" id="about">
   <div class="container about-grid">
@@ -442,6 +458,7 @@
       <p>I studied marine engineering before moving into data analytics. Engineering is about finding why a system is failing before trying to fix it, and I bring the same habit to business data.</p>
       <p>I work mainly in SQL, along with Excel and Power BI. My projects cover customer churn, revenue decline, credit risk and food insecurity.</p>
       <p>I am looking for a junior data analyst role where I can turn questions into decisions people can act on.</p>
+      <div class="tags" aria-label="Tools"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">GitHub</span></div>
     </div>
   </div>
 </section>
@@ -511,7 +528,7 @@
     <!-- Feature: Subscription -->
     <article class="project project-feature">
       <a class="project-media" href="#" data-open="case-sub" aria-label="Open the subscription revenue case study">
-        <svg class="art" id="chart-sub" viewBox="0 0 800 500" role="img" aria-label="Bar chart: churned users by number of issues faced. 0 issues: 5. 1 issue: 113. 2 issues: 213. 3 issues: 454. 4 issues: 598."></svg>
+        <img class="art" src="images/subscription-revenue.jpg" alt="Subscription revenue dashboard" loading="lazy">
       </a>
       <div class="project-body">
         <div class="project-meta">
@@ -538,7 +555,7 @@
       <!-- E-commerce -->
       <article class="project">
         <a class="project-media" href="#" data-open="case-ecom" aria-label="Open the e-commerce churn case study" style="display:block">
-          <svg class="art" id="chart-ecom" viewBox="0 0 800 500" role="img" aria-label="302 of 771 first-quarter customers, 39.2%, did not return in the second quarter. Delivery delays, returns, cancellations and product availability were supported as drivers; price, payment failures and seasonality were not."></svg>
+          <img class="art" src="images/ecommerce-retention.jpg" alt="Customer retention and churn dashboard" loading="lazy">
         </a>
         <div class="project-body">
           <div class="project-meta">
@@ -579,7 +596,7 @@
     <!-- Credit risk -->
     <article class="project project-feature" style="margin:96px 0 0">
       <a class="project-media" href="#" data-open="case-credit" aria-label="Open the credit risk case study" style="display:block">
-        <svg class="art" id="chart-credit" viewBox="0 0 800 500" role="img" aria-label="Bar chart of default rate by scorecard tier: low risk 4.56%, medium risk 25.22%, high risk 46.19%."></svg>
+        <img class="art" src="images/credit-risk-dashboard.jpg" alt="Credit risk dashboard" loading="lazy">
       </a>
       <div class="project-body">
         <div class="project-meta">
@@ -936,56 +953,6 @@
       'V' + (y + h - r) + 'Q' + xEnd + ',' + (y + h) + ' ' + (xEnd - r) + ',' + (y + h) + 'H' + xBase + 'Z';
   }
 
-  // 1. Subscription: churned users by number of issues faced
-  (function () {
-    var s = document.getElementById('chart-sub');
-    var data = [5, 113, 213, 454, 598];
-    var x0 = 90, base = 410, top = 130, bw = 76, gap = 52, max = 600;
-    el(s, 'text', { x: 60, y: 62, class: 'ch-muted', 'font-size': 13, 'letter-spacing': 1.3 }, 'CHURNED USERS BY ISSUES FACED');
-    el(s, 'text', { x: 60, y: 98, class: 'ch-serif', 'font-size': 26, 'font-style': 'italic', 'font-weight': 300 }, 'Every extra problem, more customers lost.');
-    el(s, 'line', { x1: 60, x2: 740, y1: base + 0.5, y2: base + 0.5, class: 'ch-rule' });
-    data.forEach(function (v, i) {
-      var x = x0 + i * (bw + gap), h = Math.max(2, (v / max) * (base - top)), yT = base - h;
-      var g = el(s, 'g', {});
-      el(g, 'title', {}, v + ' churned users with ' + i + (i === 1 ? ' issue' : ' issues'));
-      el(g, 'path', { d: vbar(x, yT, bw, base), class: 'ch-bar' + (i === 4 ? ' hl' : '') });
-      el(g, 'text', { x: x + bw / 2, y: yT - 12, 'text-anchor': 'middle', class: 'ch-text', 'font-size': 15 }, v);
-      el(g, 'text', { x: x + bw / 2, y: base + 30, 'text-anchor': 'middle', class: 'ch-muted', 'font-size': 13 }, i);
-    });
-    el(s, 'text', { x: 400, y: base + 62, 'text-anchor': 'middle', class: 'ch-muted', 'font-size': 11, 'letter-spacing': 1.1 }, 'NUMBER OF ISSUES (NETWORK · ECONOMIC · BUGS · DISSATISFACTION)');
-  })();
-
-  // 2. E-commerce: share of Q1 customers lost + hypothesis verdicts
-  (function () {
-    var s = document.getElementById('chart-ecom');
-    var cx = 230, cy = 262, r = 140, sw = 16, frac = 302 / 771;
-    var C = 2 * Math.PI * r;
-    el(s, 'text', { x: 60, y: 62, class: 'ch-muted', 'font-size': 13, 'letter-spacing': 1.3 }, 'Q1 → Q2 2026 · 771 CUSTOMERS');
-    el(s, 'circle', { cx: cx, cy: cy, r: r, class: 'ch-track', 'stroke-width': sw });
-    var arc = el(s, 'circle', { cx: cx, cy: cy, r: r, class: 'ch-arc', 'stroke-width': sw, 'stroke-linecap': 'round',
-      'stroke-dasharray': (C * frac - 8) + ' ' + C, transform: 'rotate(-90 ' + cx + ' ' + cy + ')' });
-    el(arc, 'title', {}, '302 of 771 Q1 customers churned (39.17%)');
-    el(s, 'text', { x: cx, y: cy + 14, 'text-anchor': 'middle', class: 'ch-serif', 'font-size': 64, 'font-weight': 300 }, '39.2%');
-    el(s, 'text', { x: cx, y: cy + 46, 'text-anchor': 'middle', class: 'ch-muted', 'font-size': 12, 'letter-spacing': 1.2 }, '302 DID NOT RETURN');
-
-    var rows = [
-      ['Late delivery', 1], ['Returns', 1], ['Cancellations', 1], ['Availability', 0.5],
-      ['Price rises', 0], ['Payment failures', 0], ['Seasonality', 0]
-    ];
-    var lx = 470, ly = 150, step = 44;
-    el(s, 'text', { x: lx, y: ly - 30, class: 'ch-muted', 'font-size': 12, 'letter-spacing': 1.2 }, 'LINKED TO CHURN?');
-    rows.forEach(function (row, i) {
-      var y = ly + i * step;
-      var g = el(s, 'g', {});
-      el(g, 'title', {}, row[0] + ': ' + (row[1] === 1 ? 'supported' : row[1] ? 'modest association' : 'not supported'));
-      if (row[1] === 1) el(g, 'circle', { cx: lx + 7, cy: y - 5, r: 6, class: 'ch-dot' });
-      else if (row[1]) { el(g, 'circle', { cx: lx + 7, cy: y - 5, r: 6, class: 'ch-ring', style: 'stroke:var(--accent)' }); el(g, 'path', { d: 'M' + (lx + 7) + ',' + (y - 11) + 'a6,6 0 0 1 0,12z', class: 'ch-dot' }); }
-      else el(g, 'circle', { cx: lx + 7, cy: y - 5, r: 6, class: 'ch-ring' });
-      el(g, 'text', { x: lx + 26, y: y, class: row[1] ? 'ch-text' : 'ch-muted', 'font-size': 16, style: 'font-family:var(--sans)' }, row[0]);
-      if (i < rows.length - 1) el(s, 'line', { x1: lx, x2: 740, y1: y + 17.5, y2: y + 17.5, class: 'ch-rule' });
-    });
-  })();
-
   // 3. Climate: quarters at IPC Phase 3+ by region
   (function () {
     var s = document.getElementById('chart-clim');
@@ -1001,23 +968,6 @@
       el(g, 'text', { x: x0 - 20, y: y + bh / 2 + 6, 'text-anchor': 'end', class: 'ch-text', 'font-size': 17, style: 'font-family:var(--sans)' }, d[0]);
       el(g, 'path', { d: hbar(x0, y, xe, bh), class: 'ch-bar' + (i === 0 ? ' hl' : '') });
       el(g, 'text', { x: xe + 14, y: y + bh / 2 + 6, class: 'ch-text', 'font-size': 16 }, d[1]);
-    });
-  })();
-  // 4. Credit risk: default rate by scorecard tier
-  (function () {
-    var s = document.getElementById('chart-credit');
-    var data = [['Low risk', 4.56], ['Medium risk', 25.22], ['High risk', 46.19]];
-    var x0 = 130, base = 410, top = 150, bw = 120, gap = 90, max = 50;
-    el(s, 'text', { x: 60, y: 62, class: 'ch-muted', 'font-size': 13, 'letter-spacing': 1.3 }, 'DEFAULT RATE BY SCORECARD TIER');
-    el(s, 'text', { x: 60, y: 98, class: 'ch-serif', 'font-size': 26, 'font-style': 'italic', 'font-weight': 300 }, 'Six factors separate the risk.');
-    el(s, 'line', { x1: 60, x2: 740, y1: base + 0.5, y2: base + 0.5, class: 'ch-rule' });
-    data.forEach(function (d, i) {
-      var x = x0 + i * (bw + gap), yT = base - (d[1] / max) * (base - top);
-      var g = el(s, 'g', {});
-      el(g, 'title', {}, d[0] + ': ' + d[1] + '% default rate');
-      el(g, 'path', { d: vbar(x, yT, bw, base), class: 'ch-bar' + (i === 2 ? ' hl' : '') });
-      el(g, 'text', { x: x + bw / 2, y: yT - 12, 'text-anchor': 'middle', class: 'ch-text', 'font-size': 16 }, d[1] + '%');
-      el(g, 'text', { x: x + bw / 2, y: base + 30, 'text-anchor': 'middle', class: 'ch-muted', 'font-size': 13 }, d[0]);
     });
   })();
 </script>
