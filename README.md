@@ -16,7 +16,9 @@ A single-page portfolio for **Onanefe Addison** (OnanefeTGA), a data analyst in 
 2. **E-commerce customer churn:** MySQL hypothesis testing and Power BI.
 3. **Climate shocks & food insecurity:** MySQL exploratory analysis for NGOs and insurers.
 
-All projects use simulated practice datasets.
+4. **Credit risk:** Excel, MySQL and Power BI analysis with a risk scorecard.
+
+Projects 1 to 3 use simulated practice datasets.
 
 ## Publishing
 
