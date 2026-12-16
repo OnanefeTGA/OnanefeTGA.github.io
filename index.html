@@ -218,6 +218,19 @@
 
   .snippet { margin: 0 0 16px; padding: 16px; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; line-height: 1.7; }
 
+  /* ---------- Interactive dashboards ---------- */
+  .dash-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .dash-tabs button { border: 1px solid var(--border); padding: 8px 14px; font-size: 13px; }
+  .dash-tabs button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .dash-title { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .dash-row { display: grid; grid-template-columns: 110px 1fr 64px; gap: 10px; align-items: center; width: 100%; padding: 7px 0; text-align: left; font-size: 13px; }
+  .dash-track { height: 22px; background: var(--surface); }
+  .dash-bar { display: block; height: 100%; width: 0; background: #1F8FA8; transition: width 0.9s var(--ease), background-color 0.3s; }
+  .dash-row:hover .dash-bar, .dash-row[aria-pressed="true"] .dash-bar { background: #E8590C; }
+  .dash-note { min-height: 1.6em; margin-top: 10px; font-weight: 600; font-size: 14px; }
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+  .reveal.seen { opacity: 1; transform: none; }
+
   /* ---------- About ---------- */
   .tools { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 24px 16px; }
   .tools + .mono-label { display: block; margin-top: 40px; font-size: 13px; }
@@ -706,6 +719,9 @@
     <p class="case-q">"A subscription platform is experiencing an underlying revenue decline. Find out the cause and whether it is retaining customers aptly. Identify the problems and quantify them."</p>
     <div class="cta-row"><a class="btn btn-primary" href="https://github.com/OnanefeTGA/subscription-revenue-churn-analysis" target="_blank" rel="noopener"><span>View documentation</span><svg class="icon"><use href="#i-arrow-ur"/></svg></a></div>
 
+    <h4>Interactive dashboard</h4>
+    <div class="dash" data-dash="sub"></div>
+
     <h4>Power BI dashboard</h4>
     <div class="shots">
       <figure class="shot"><a href="images/subscription-funnel.jpg" target="_blank" rel="noopener"><img src="images/subscription-funnel.jpg" alt="Power BI page showing 1,653 total customers, 83.67% churn against 82.76% acquisition, churned users by number of issues, and the signup-to-subscription funnel." width="1280" height="719" loading="lazy"></a><figcaption><span>Page 1 · Customer funnel &amp; churn</span><span>View full size ↗</span></figcaption></figure>
@@ -778,6 +794,9 @@ WHERE years IS NOT NULL;</code></pre>
     <h2 id="case-ecom-title">Where an online retailer's customers went</h2>
     <p class="case-q">"Determine why the company's e-commerce performance has deteriorated, and identify the highest-impact opportunities to improve revenue, customer retention and operational efficiency."</p>
     <div class="cta-row"><a class="btn btn-primary" href="https://github.com/OnanefeTGA/tm-ecommerce-performance-analysis" target="_blank" rel="noopener"><span>View documentation</span><svg class="icon"><use href="#i-arrow-ur"/></svg></a></div>
+
+    <h4>Interactive dashboard</h4>
+    <div class="dash" data-dash="ecom"></div>
 
     <h4>Power BI dashboard</h4>
     <div class="shots">
@@ -862,6 +881,9 @@ LEFT JOIN tmp_q2_customers q2
     <p class="case-q">"With this data, what information do we have to enable the next steps in humanitarian funding and insurance payout triggers?"</p>
     <div class="cta-row"><a class="btn btn-primary" href="https://github.com/OnanefeTGA/climate-food-insecurity-eda" target="_blank" rel="noopener"><span>View documentation</span><svg class="icon"><use href="#i-arrow-ur"/></svg></a></div>
 
+    <h4>Interactive dashboard</h4>
+    <div class="dash" data-dash="clim"></div>
+
     <h4>Approach</h4>
     <ol>
       <li><strong>Joined three sources</strong> (crop-yield and rainfall anomalies, the El Niño index, and IPC food-insecurity assessments) by quarter and region into a single SQL view: 60 quarters across four regions.</li>
@@ -922,6 +944,9 @@ LEFT JOIN tmp_q2_customers q2
     <h2 id="case-credit-title">Which borrowers are likely to default</h2>
     <p class="case-q">Which borrower, loan and credit history factors drive higher default risk?</p>
     <div class="cta-row"><a class="btn btn-primary" href="https://github.com/OnanefeTGA/credit-risk-analysis-sql" target="_blank" rel="noopener"><span>View documentation</span><svg class="icon"><use href="#i-arrow-ur"/></svg></a></div>
+
+    <h4>Interactive dashboard</h4>
+    <div class="dash" data-dash="credit"></div>
 
     <h4>Power BI dashboard</h4>
     <div class="shots">
@@ -1074,6 +1099,58 @@ ORDER BY default_rate DESC;</code></pre>
       el(g, 'path', { d: hbar(x0, y, xe, bh), class: 'ch-bar' + (i === 0 ? ' hl' : '') });
       el(g, 'text', { x: xe + 14, y: y + bh / 2 + 6, class: 'ch-text', 'font-size': 16 }, d[1]);
     });
+  })();
+</script>
+<script>
+  /* ---------- Interactive dashboards ---------- */
+  (function () {
+    var DATA = {"sub": [["Churn by problems faced", "Churned users", [["No issues", 5], ["1 issue", 113], ["2 issues", 213], ["3 issues", 454], ["4 issues", 598]], ""], ["Cancelled plans", "Share of cancellations by plan", [["Basic", 27.87], ["Standard", 26.15], ["Premium", 24.43], ["Family", 21.55]], "%"]], "ecom": [["Churn by channel", "Churn rate, six channels", [["Referral", 45.7], ["Email", 37.1], ["Google ads", 35.6], ["Organic", 44.2], ["Direct", 39.8], ["Facebook", 36.4]], "%"], ["Customers", "Active customers", [["Q1 2026", 771], ["Q2 2026", 746]], ""]], "clim": [["Crisis quarters", "Quarters at IPC Phase 3 or worse, of 60", [["Southern Africa", 14], ["Central America", 14], ["East Africa", 12], ["Southeast Asia", 8]], ""], ["Above-average crisis", "Quarters with above-average crisis", [["Southeast Asia", 25], ["East Africa", 19], ["Southern Africa", 17], ["Central America", 16]], ""]], "credit": [["Home ownership", "Default rate", [["Rent", 31.55], ["Mortgage", 12.57], ["Own", 7.32]], "%"], ["Income", "Default rate by income group", [["Lowest quarter", 39.71], ["Second", 21.39], ["Third", 16.99], ["Highest quarter", 9.18]], "%"], ["Interest rate", "Default rate (missing rates excluded)", [["Up to 11%", 12.58], ["12% to 18%", 33.33], ["Above 18%", 70.63]], "%"], ["Risk tier", "Default rate by scorecard tier", [["Low", 4.56], ["Medium", 25.22], ["High", 46.19]], "%"]]};
+    function make(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    function grow(box) {
+      var bars = box.querySelectorAll('.dash-bar');
+      bars.forEach(function (b) { b.style.width = '0'; });
+      void box.offsetWidth;
+      bars.forEach(function (b) { b.style.width = b.dataset.w; });
+    }
+    document.querySelectorAll('[data-dash]').forEach(function (root) {
+      var views = DATA[root.dataset.dash];
+      var tabs = make('div', 'dash-tabs'), body = make('div');
+      function show(i) {
+        var v = views[i], max = Math.max.apply(null, v[2].map(function (d) { return d[1]; }));
+        tabs.querySelectorAll('button').forEach(function (b, n) { b.setAttribute('aria-pressed', n === i); });
+        body.textContent = '';
+        body.appendChild(make('div', 'dash-title', v[1]));
+        var note = make('div', 'dash-note', 'Tap a bar for detail');
+        v[2].forEach(function (d) {
+          var row = make('button', 'dash-row'); row.type = 'button';
+          var track = make('span', 'dash-track'), bar = make('span', 'dash-bar');
+          bar.dataset.w = (d[1] / max * 100) + '%'; track.appendChild(bar);
+          row.appendChild(make('span', '', d[0])); row.appendChild(track); row.appendChild(make('span', '', d[1] + v[3]));
+          row.addEventListener('click', function () {
+            body.querySelectorAll('.dash-row').forEach(function (r) { r.setAttribute('aria-pressed', r === row); });
+            note.textContent = d[0] + ': ' + d[1] + v[3] + ' (' + v[1].toLowerCase() + ')';
+          });
+          body.appendChild(row);
+        });
+        body.appendChild(note);
+        grow(body);
+      }
+      views.forEach(function (v, i) { var b = make('button', '', v[0]); b.type = 'button'; b.addEventListener('click', function () { show(i); }); tabs.appendChild(b); });
+      root.appendChild(tabs); root.appendChild(body); show(0);
+    });
+    document.querySelectorAll('[data-open]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var box = document.querySelector('#' + el.dataset.open + ' [data-dash]');
+        if (box) requestAnimationFrame(function () { grow(box); });
+      });
+    });
+    /* reveal on scroll */
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.project-media, .project-body, .numbers-grid, .tools').forEach(function (n) { n.classList.add('reveal'); io.observe(n); });
+    }
   })();
 </script>
 </body>
